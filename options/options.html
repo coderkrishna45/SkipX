@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkipX Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body data-theme="dark">
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="SkipX" class="logo" />
+        <div>
+          <h1>SkipX Settings</h1>
+          <p class="subtitle">Smart Video Speed Controller &amp; Ad Accelerator</p>
+        </div>
+      </div>
+      <div class="save-pill" id="savePill">Saved</div>
+    </header>
+
+    <main class="grid">
+      <!-- General & Playback -->
+      <section class="card">
+        <h2>Playback &amp; Appearance</h2>
+        <div class="field-row">
+          <div>
+            <div class="field-title">Default Speed</div>
+            <div class="field-desc">Used when a site has no custom speed saved</div>
+          </div>
+          <div class="control-inline">
+            <input type="number" id="defaultSpeedInput" min="0.5" max="16" step="0.25" />
+            <span class="unit">x</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <div class="field-title">Boost Toggle Speed</div>
+            <div class="field-desc">Speed jumped to when toggling Normal ↔ Boost</div>
+          </div>
+          <div class="control-inline">
+            <input type="number" id="boostSpeedInput" min="1" max="16" step="0.5" />
+            <span class="unit">x</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <div class="field-title">Step Size</div>
+            <div class="field-desc">Increment used by + / − buttons and shortcuts</div>
+          </div>
+          <select id="speedStepSelect">
+            <option value="0.1">0.1x</option>
+            <option value="0.25">0.25x</option>
+            <option value="0.5">0.5x</option>
+            <option value="1">1.0x</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <div class="field-title">Theme</div>
+            <div class="field-desc">Color mode for popup, settings, and floating pill</div>
+          </div>
+          <select id="themeSelect">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="auto">System Auto</option>
+          </select>
+        </div>
+
+        <label class="field-row clickable">
+          <div>
+            <div class="field-title">Show Floating Controller</div>
+            <div class="field-desc">Display draggable speed pill on video pages</div>
+          </div>
+          <input type="checkbox" class="switch" id="showOverlayInput" />
+        </label>
+
+        <label class="field-row clickable">
+          <div>
+            <div class="field-title">Remember Speed Per Website</div>
+            <div class="field-desc">Automatically restore your preferred speed on each domain</div>
+          </div>
+          <input type="checkbox" class="switch" id="rememberSiteInput" />
+        </label>
+      </section>
+
+      <!-- Smart Ad Mode -->
+      <section class="card">
+        <h2>Smart Ad Mode</h2>
+        <label class="field-row clickable">
+          <div>
+            <div class="field-title">Enable Smart Ad Mode</div>
+            <div class="field-desc">Auto-boosts playback during video ads on YouTube, Hotstar, SonyLIV, Prime &amp; more</div>
+          </div>
+          <input type="checkbox" class="switch" id="smartAdInput" />
+        </label>
+
+        <div class="field-row">
+          <div>
+            <div class="field-title">Ad Boost Speed</div>
+            <div class="field-desc">Recommended: 10x–16x for rapid ad completion</div>
+          </div>
+          <div class="slider-inline">
+            <input type="range" id="adSpeedSlider" min="4" max="16" step="1" />
+            <span class="badge-val" id="adSpeedLabel">16x</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keyboard Shortcuts -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Keyboard Shortcuts</h2>
+          <button type="button" class="btn-secondary" id="resetShortcutsBtn">Reset Defaults</button>
+        </div>
+        <p class="section-hint">Click any shortcut box and press your desired key combination (e.g., D, Alt+B, Shift+ArrowUp).</p>
+        <div id="shortcutsList" class="shortcuts-list"></div>
+      </section>
+
+      <!-- Time Saved & Per-site Speeds -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Time Saved Analytics</h2>
+          <button type="button" class="btn-danger-outline" id="resetStatsBtn">Reset Stats</button>
+        </div>
+        <div class="stats-summary">
+          <div class="stat-box">
+            <span class="stat-num" id="totalTimeSaved">0s</span>
+            <span class="stat-cap">Total Time Saved</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="totalAdsBoosted">0</span>
+            <span class="stat-cap">Ads Accelerated</span>
+          </div>
+        </div>
+        <div id="siteStatsList" class="list-table"></div>
+
+        <div class="card-head mt-lg">
+          <h2>Saved Website Speeds</h2>
+          <button type="button" class="btn-secondary" id="clearSitesBtn">Clear All</button>
+        </div>
+        <div id="savedSitesList" class="list-table"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../src/shared/constants.js"></script>
+  <script src="../src/shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
