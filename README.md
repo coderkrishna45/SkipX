@@ -1,5 +1,7 @@
 # SkipX – Smart Video Speed Controller
 
+[![Latest Release](https://img.shields.io/github/v/release/coderkrishna45/SkipX?label=Download%20Release)](https://github.com/coderkrishna45/SkipX/releases/latest)
+
 A lightweight **Manifest V3** browser extension (Chrome / Microsoft Edge / Brave) for controlling HTML5 video playback speed (`0.5x`–`16x`) across YouTube, SonyLIV, Disney+ Hotstar, Prime Video, Netflix, and any HTML5 video site — featuring **Smart Ad Mode**, per-website speed memory, customizable shortcuts, and time-saved analytics.
 
 ## Features
@@ -23,13 +25,13 @@ A lightweight **Manifest V3** browser extension (Chrome / Microsoft Edge / Brave
 | ![SkipX Shortcuts and Analytics](docs/settings2.png) |
 
 ## Installation (Load Unpacked)
-1. Download or clone this repository:
+1. Download the latest ZIP from **[GitHub Releases](https://github.com/coderkrishna45/SkipX/releases/latest)** and extract it (or clone this repository):
    ```bash
    git clone https://github.com/coderkrishna45/SkipX.git
    ```
 2. Open `chrome://extensions` (Chrome/Brave) or `edge://extensions` (Microsoft Edge).
 3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the `SkipX` folder.
+4. Click **Load unpacked** and select the extracted `SkipX` folder.
 5. Open YouTube, SonyLIV, Hotstar, Prime Video, or Netflix and play any video.
 
 ## Run Tests
